@@ -103,7 +103,6 @@
 // }
 
 
-import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
@@ -117,7 +116,6 @@ export default function Home() {
   return (
     <div className='relative flex justify-center items-start'>
     <main className='md:px-10 px-3 py-6 my-6 space-y-6 w-[900px]'>
-      {/* <Navbar /> */}
       <Hero />
       <div className=' flex-col mt-18 flex gap-8  md:flex-row max-h-[220px] h-full'>
         <Skills />
