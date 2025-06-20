@@ -110,19 +110,31 @@ import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact'
+import Blogs from '@/components/Blogs'
+import Image from 'next/image';
 
 export default function Home() {
   return (
-    <main>
-      <Navbar />
+    <div className='relative flex justify-center items-start'>
+    <main className='md:px-10 px-3 py-6 my-6 space-y-6 w-[900px]'>
+      {/* <Navbar /> */}
       <Hero />
-      <div>
+      <div className=' flex-col mt-18 flex gap-8  md:flex-row max-h-[220px] h-full'>
         <Skills />
         <Contact />
       </div>
+      <Blogs/>
       <Experience />
       <Projects />
       <Footer />
     </main>
+    <div className='fixed right-6 bottom-6  border-[0.5px] border-white p-2 rounded-md  flex justify-center items-center'>
+      <button>
+    <Image alt='message' width={20} height={20} src="/message.svg" className='invert opacity-50'/>
+      </button>
+      
+    </div>
+
+    </div>
   );
 }

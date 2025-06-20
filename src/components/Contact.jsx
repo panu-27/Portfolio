@@ -6,29 +6,39 @@ import mailImg from '@/images/email.svg';
 
 const Contact = () => {
     return (
-        <div>
-            <h1>Let'connect</h1>
-            <div>
-                <a href='https://github.com/panu-27'>
-                    <Image src={githubImg}/>
+        <div className='bg-[#1a1a1a] rounded-xl w-full md:max-w-[50%] p-4 shadow-md h-full'>
+            <h1 className='font-semibold text-xl mb-4 text-white'>Let's Connect</h1>
+
+            <div className='flex gap-4 mb-4'>
+                <a href='https://github.com/panu-27' target='_blank' rel='noopener noreferrer'>
+                    <div className='bg-[#0d0d0d] p-2 rounded-md hover:scale-105 transition-transform'>
+                        <Image src={githubImg} alt="GitHub" width={20} height={20} className='invert' />
+                    </div>
                 </a>
-                <a href='www.linkedin.com/in/pranav-zinjad27'>
-                    <Image src={linkedinImg}/>
+                <a href='https://www.linkedin.com/in/pranav-zinjad27' target='_blank' rel='noopener noreferrer'>
+                    <div className='bg-[#0d0d0d] p-2 rounded-md hover:scale-105 transition-transform'>
+                        <Image src={linkedinImg} alt="LinkedIn" width={20} height={20}  className='invert'/>
+                    </div>
                 </a>
-                <a href='pranavzinjad272gmail.com'>
-                    <Image src={mailImg}/>
+                <a href='mailto:pranavzinjad27@gmail.com'>
+                    <div className='bg-[#0d0d0d] p-2 rounded-md hover:scale-105 transition-transform'>
+                        <Image src={mailImg} alt="Email" width={20} height={20}  className='invert'/>
+                    </div>
                 </a>
-                <a href='https://www.instagram.com/pranav_zinjad/'>
-                    <Image src={instagramImg}/>
+                <a href='https://www.instagram.com/pranav_zinjad/' target='_blank' rel='noopener noreferrer'>
+                    <div className='bg-[#0d0d0d] p-2 rounded-md hover:scale-105 transition-transform'>
+                        <Image src={instagramImg} alt="Instagram" width={20} height={20}  className='invert'/>
+                    </div>
                 </a>
             </div>
-            <div>
-                <p>Email Address</p>
-                <p>pranavzinjad27@gmail.com</p>
+
+            <div className='mb-3'>
+                <p className='text-gray-400 text-sm'>Email</p>
+                <p className='text-gray-300 text-sm'>pranavzinjad27@gmail.com</p>
             </div>
             <div>
-                <p>Addres</p>
-                <p>Pune , Maharastra , India</p>
+                <p className='text-gray-400 text-sm'>Address</p>
+                <p className='text-gray-300 text-sm'>Pune, Maharashtra, India</p>
             </div>
         </div>
     );
