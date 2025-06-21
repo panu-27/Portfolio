@@ -1,26 +1,163 @@
-@import "tailwindcss";
+/* styles/globals.css */
 
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Default (Light) Theme CSS Variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F3F4F6; /* Example light background */
+  --foreground: #171717; /* Example light text color */
+
+  /* You can add more specific colors here */
+  --primary-color: #6366f1; /* e.g., indigo-500 */
+  --secondary-color: #f3f4f6; /* e.g., gray-100 */
+  /* Specific to Skills Card */
+  --color-skill-card-bg: #EBECEF; /* Skills card background in light mode */
+  --color-skill-card-border: #e2e8f0; /* Skills card border */
+  --color-skill-card-heading: #171717; /* Skills heading color */
+  --color-skill-tag-bg: #E4E4E7; /* gray-100 - Skills tag background in light mode */
+  --color-skill-tag-text: #4b5563; /* gray-700 - Skills tag text in light mode */
+
+  /* Specific to Contact Card */
+  --color-contact-card-bg: #EBECEF;
+  --color-contact-card-text-heading: #171717;
+  --color-contact-icon-bg: #E4E4E7; /* gray-100 */
+  --color-contact-icon-filter: none; /* No invert in light mode */
+  --color-contact-detail-label: #6b7280; /* gray-500 */
+  --color-contact-detail-text: #4b5563; /* gray-700 */
+  --color-contact-card-border: #e2e8f0; /* gray-200 */
+
+  /* Specific to Experience Card (or list items) */
+  --color-experience-heading: #171717; /* dark text for light mode */
+  --color-experience-item-text: #4b5563; /* gray-700 */
+  --color-experience-item-subtext: #6b7280; /* gray-500 */
+  --color-experience-item-hover-bg: #f3f4f6; /* gray-100 */
+
+  /* Specific to Hero Section */
+  --color-hero-heading: #171717; /* Dark text for heading in light mode */
+  --color-hero-text: #4b5563; /* Dark text for description in light mode */
+  --color-button-primary-bg-light: #000000;
+  --color-button-primary-text-light: #ffffff;
+  --color-button-primary-border-light: #ffffff;
+  --color-button-secondary-bg-light: #F3F4F6; /* This was dark, but it will be overridden for light theme */
+  --color-button-secondary-text-light: #000000;
+  --color-button-secondary-border-light: #000000;
+
+  /* Specific to Projects Section */
+  --color-projects-heading: #171717; /* Dark text for heading in light mode */
+  --color-project-card-bg: #EBECEF; /* Very light background for card in light mode */
+  --color-project-card-image-bg: #f3f4f6; /* gray-100 */
+  --color-project-card-title: #171717; /* Dark text for title */
+  --color-project-card-description: #6b7280; /* gray-500 */
+
+  /* Specific to Blogs Section */
+  --color-blogs-heading: #171717; /* Dark text for heading in light mode */
+
+  --color-blog-button-bg: #F3F4F6; /* Light gray for buttons in light mode (gray-200) */
+  --color-blog-button-text: #171717; /* Dark text for buttons */
+  --color-blog-button-border: #cbd5e1; /* Light border for buttons (gray-300) */
+  --color-blog-button-hover-bg: #cbd5e1; /* Lighter hover (gray-300) */
+
+  --color-blog-card-bg: #EBECEF; /* White background for blog cards */
+  --color-blog-card-heading: #171717; /* Dark text for blog titles */
+  --color-blog-hr-border: #e2e8f0; /* Light border for HR (gray-200) */
+  --color-blog-description-text: #4b5563; /* Gray text for description (gray-700) */
+
+  
 }
 
+
+/* Dark Theme CSS Variables - Applied when the 'dark' class is present on <html> */
+html.dark { /* Target the html element with the 'dark' class */
+  --background: #151518; /* Example dark background */
+  --foreground: #ededed; /* Example dark text color */
+
+  /* Dark mode values for other colors */
+  --primary-color: #818cf8; /* e.g., indigo-400 */
+  --secondary-color: #374151; /* e.g., gray-700 */
+  /* Specific to Skills Card */
+  --color-skill-card-bg: #1E1E21; /* Skills card background in dark mode */
+  --color-skill-card-border: transparent; /* No border in dark mode */
+  --color-skill-card-heading: #ededed; /* Skills heading color */
+  --color-skill-tag-bg: #27272A; /* Skills tag background in dark mode */
+  --color-skill-tag-text: #9ca3af; /* gray-300 - Skills tag text in dark mode */
+   /* Specific to Contact Card */
+  --color-contact-card-bg: #1E1E21;
+  --color-contact-card-text-heading: #ededed;
+  --color-contact-icon-bg: #27272A;
+  --color-contact-icon-filter: invert(1); /* Invert in dark mode */
+  --color-contact-detail-label: #9ca3af; /* gray-400 */
+  --color-contact-detail-text: #d1d5db; /* gray-300 */
+  --color-contact-card-border: transparent; /* No border in dark mode */
+
+  /* Specific to Experience Card (or list items) */
+  --color-experience-heading: #ededed; /* light text for dark mode */
+  --color-experience-item-text: #d1d5db; /* gray-300 */
+  --color-experience-item-subtext: #9ca3af; /* gray-400 */
+  --color-experience-item-hover-bg: #27272A; /* #27272A */
+
+  /* Specific to Hero Section */
+  --color-hero-heading: #ededed; /* Light text for heading in dark mode */
+  --color-hero-text: #9ca3af; /* Light text for description in dark mode */
+  --color-button-primary-bg-dark: #151518; /* Set primary button to dark style in dark mode */
+  --color-button-primary-text-dark: #ffffff;
+  --color-button-primary-border-dark: #ffffff;
+  --color-button-secondary-bg-dark: #27272A; /* Example darker secondary button */
+  --color-button-secondary-text-dark: #ededed;
+  --color-button-secondary-border-dark: #374151; /* Darker border */
+
+
+  /* ... existing dark variables ... */
+  --color-button-primary-bg-light: var(--color-button-primary-bg-dark); /* Map light primary button to dark primary button in dark mode */
+  --color-button-primary-text-light: var(--color-button-primary-text-dark);
+  --color-button-primary-border-light: var(--color-button-primary-border-dark);
+  --color-button-secondary-bg-light: var(--color-button-secondary-bg-dark);
+  --color-button-secondary-text-light: var(--color-button-secondary-text-dark);
+  --color-button-secondary-border-light: var(--color-button-secondary-border-dark);
+
+  /* Specific to Projects Section */
+  --color-projects-heading: #ededed;
+  --color-project-card-bg: #1E1E21;
+  --color-project-card-image-bg: #1E1E21;
+  --color-project-card-title: #ededed;
+  --color-project-card-description: #9ca3af; /* gray-400 */
+
+  /* Specific to Blogs Section */
+  --color-blogs-heading: #ededed; /* Light text for heading in dark mode */
+
+  --color-blog-button-bg: #1a1a1a; /* Your original dark button background */
+  --color-blog-button-text: #ededed; /* White text for buttons */
+  --color-blog-button-border: #ededed; /* White border for buttons */
+  --color-blog-button-hover-bg: #27272a; /* Your original dark button hover */
+
+  --color-blog-card-bg: #1e1e21; /* Your original dark blog card background */
+  --color-blog-card-heading: #ededed; /* White text for blog titles */
+  --color-blog-hr-border: #4b5563; /* Darker border for HR (gray-700) */
+  --color-blog-description-text: #9ca3af; /* Gray text for description (gray-400) */
+
+}
+
+/* Optional: Link your generic color variables to specific roles */
+/* This can be helpful if you want to abstract semantic meaning */
 :root {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page-bg: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-accent: var(--primary-color);
+  --color-card-bg: var(--secondary-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background:  #151518;
-    --foreground: #ededed;
-  }
-}
 
+/* Apply the CSS variables to your body */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "poppins", sans-serif;
+  background: var(--color-page-bg); /* Use the abstracted variable */
+  color: var(--color-text-primary); /* Use the abstracted variable */
+  font-family: "poppins", sans-serif; /* Keep your font */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Add smooth transitions */
 }
+
+/* Example of how you'd use these in other custom CSS if needed */
+/* .my-custom-card {
+  background-color: var(--color-card-bg);
+  color: var(--color-text-primary);
+} */

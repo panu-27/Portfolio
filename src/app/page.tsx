@@ -126,9 +126,9 @@ export default function Home() {
       <Projects />
       <Footer />
     </main>
-    <div className='fixed right-6 bottom-6  border-[0.5px] border-white p-2 rounded-md  flex justify-center items-center'>
+    <div className='fixed right-6 bottom-6  border-[0.5px] dark:border-white border-black p-2 rounded-md  flex justify-center items-center'>
       <button>
-    <Image alt='message' width={20} height={20} src="/message.svg" className='invert opacity-50'/>
+    <Image alt='message' width={20} height={20} src="/message.svg" className='dark:invert invert-0 '/>
       </button>
       
     </div>

@@ -1,13 +1,41 @@
+'use client'
 const Hero = () => (
   <div className="">
-    <div className="flex-col items-start justify-between sm:max-w-[60%] h-[204px] px-1 w-full">
-      <h1 className="font-semibold text-4xl " >Pranav Zinjad</h1>
-      <p  className="font-semibold mt-4 leading-7 w-full">
-        A passionate full-stack developer and freelancer, dedicated to building innovative products and web applications while delivering high-quality, client-focused solutions.
+    <div
+      className="
+        flex-col items-start justify-between sm:max-w-[60%] h-[204px] px-1 w-full
+        text-text-primary
+      "
+    >
+      <h1 className="font-semibold text-4xl text-hero-heading">Pranav Zinjad</h1>
+      <p className="font-semibold mt-4 leading-7 w-full text-hero-text">
+        A passionate <b>full-stack developer</b> and <b>freelancer</b>, dedicated to building innovative products and web applications while delivering high-quality, client-focused solutions.
       </p>
-      <div className="flex gap-2 flex-row items-center justify-between h-[64px] w-full" >
-        <div className="mt-4 items-center flex flex-wrap gap-2"><a href="/Pranav_Zinjad_Resume.pdf" download={true}><button className=" btn-primary text-black bg-white  border-[0.5px] border-black rounded-md p-[6px] text-[13px] hover:cursor-pointer" > Download Resume </button></a>
-        <button className="btn-primary text-white bg-[#151518] border-[0.5px] border-white rounded-md p-[6px]  text-[13px] hover:cursor-pointer" >💬 Chat with me </button></div>
+      <div className="flex gap-2 flex-row items-center justify-between h-[64px] w-full">
+        <div className="mt-4 items-center flex flex-wrap gap-2">
+          <a href="/Pranav_Zinjad_Resume.pdf" download={true}>
+            <button
+              className="
+                btn-primary
+                bg-btn-primary-bg text-btn-primary-text border-[0.5px] border-btn-primary-border
+                rounded-md p-[6px] text-[13px] hover:cursor-pointer
+                transition-colors duration-300
+              "
+            >
+              Download Resume
+            </button>
+          </a>
+          <button
+            className="
+              btn-primary
+              bg-btn-secondary-bg text-btn-secondary-text border-[0.5px] border-btn-secondary-border
+              rounded-md p-[6px] text-[13px] hover:cursor-pointer
+              transition-colors duration-300
+            "
+          >
+            💬 Chat with me
+          </button>
+        </div>
       </div>
     </div>
   </div>

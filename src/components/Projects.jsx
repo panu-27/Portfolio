@@ -50,23 +50,37 @@ const Projects = () => {
   }
 
   return (
-    <div className=" p-1 rounded-xl bg-inherit text-white w-full mt-[64px] ">
-      <h2 className="text-2xl font-semibold mb-6">Projects</h2>
+    <div
+      className="
+        p-1 rounded-xl bg-inherit w-full mt-[64px]
+        text-text-primary 
+      "
+    >
+      <h2 className="text-2xl font-semibold mb-6 text-projects-heading">Projects</h2>
 
       {rows.map((row, rowIndex) => (
         <div
           key={rowIndex}
-          className={`grid grid-cols-1 ${
-            projectsPerRow === 2 ? "sm:grid-cols-2" : ""
-          } ${projectsPerRow === 3 ? "md:grid-cols-3" : ""} gap-6 p-2`}
+          className={`
+            grid grid-cols-1 ${
+              projectsPerRow === 2 ? "sm:grid-cols-2" : ""
+            } ${projectsPerRow === 3 ? "md:grid-cols-3" : ""} gap-6 p-2
+          `}
         >
           {row.map((project, index) => (
             <div
               key={index}
-              className="bg-[#1a1a1a] rounded-xl p-2 shadow-mdtransition-transform "
+              className="
+                bg-project-card-bg rounded-xl p-2 
+                transition-colors duration-300
+              "
             >
-              <div className="rounded-lg cursor-pointer ">
-                <div className="bg-[#0d0d0d] rounded-xl overflow-hidden aspect-square object-fill">
+              <div className="rounded-lg cursor-pointer">
+                <div
+                  className="
+                    bg-project-card-image-bg rounded-xl overflow-hidden aspect-square object-fill
+                  "
+                >
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -76,8 +90,8 @@ const Projects = () => {
                   />
                 </div>
               </div>
-              <h3 className="font-semibold mt-3">{project.title}</h3>
-              <p className="text-gray-400 text-sm my-3 line-clamp-3">
+              <h3 className="font-semibold mt-3 text-project-card-title">{project.title}</h3>
+              <p className="text-project-card-description text-sm my-3 line-clamp-3">
                 {project.description}
               </p>
             </div>

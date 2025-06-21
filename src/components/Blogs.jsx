@@ -36,7 +36,7 @@ const Blogs = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [translateX, setTranslateX] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
-    const [itemsPerPage,  setitemsPerPage] = useState(3);
+    const [itemsPerPage, setitemsPerPage] = useState(3);
 
     useEffect(() => {
         const handleResize = () => {
@@ -45,31 +45,22 @@ const Blogs = () => {
             } else {
                 setitemsPerPage(3); // Tablet/Desktop and larger
             }
-            // Reset currentIndex when itemsPerPage changes to avoid being out of bounds
-            // or showing blank space if switching from 3-per-page to 1-per-page at end.
-            setCurrentIndex(0);
+            setCurrentIndex(0); // Reset currentIndex when itemsPerPage changes
         };
 
-        // Set initial itemsPerPage on mount
-        handleResize();
-
-        // Add event listener for window resize
+        handleResize(); // Set initial itemsPerPage on mount
         window.addEventListener('resize', handleResize);
-
-        // Cleanup the event listener on component unmount
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     useEffect(() => {
-
         setIsTransitioning(true);
-        // This ensures the transition class is applied
-        let newTranslateX ;
-        if(itemsPerPage ==1){
-            newTranslateX = -currentIndex * (80);
-        } else{
-            newTranslateX = -currentIndex * (100 / 3);
-        }// Each item takes 1/3rd of the container width
+        let newTranslateX;
+        if (itemsPerPage === 1) { // Use '===' for comparison
+            newTranslateX = -currentIndex * (80); // Assuming 80% width per item + gap
+        } else {
+            newTranslateX = -currentIndex * (100 / 3); // Each item takes 1/3rd of the container width
+        }
         setTranslateX(newTranslateX);
 
         const timer = setTimeout(() => {
@@ -77,9 +68,7 @@ const Blogs = () => {
         }, 500); // Duration of the transition
 
         return () => clearTimeout(timer);
-
-    }, [currentIndex , itemsPerPage]);
-
+    }, [currentIndex, itemsPerPage]); // Corrected dependency array
 
     const handlePrev = () => {
         if (currentIndex > 0) {
@@ -88,7 +77,7 @@ const Blogs = () => {
     };
 
     const handleNext = () => {
-        // blogs.length - 3 because we display 3 items at a time
+        // blogs.length - itemsPerPage because we display 'itemsPerPage' items at a time
         if (currentIndex < blogs.length - itemsPerPage) {
             setCurrentIndex((prev) => prev + 1);
         }
@@ -97,19 +86,29 @@ const Blogs = () => {
     return (
         <div className="w-full mt-16">
             <div className='flex justify-between items-center mb-2'>
-                <h2 className="text-2xl font-semibold mb-6">Favourite Blogs</h2>
+                <h2 className="text-2xl font-semibold mb-6 text-blogs-heading">Favourite Blogs</h2>
                 <div className='p-2 flex gap-2 justify-center items-end'>
                     <button
                         onClick={handlePrev}
-                        className="bg-[#1a1a1a] text-white p-2 h-9 flex items-center justify-center w-9 rounded-md border-[0.5px] border-white shadow-md hover:bg-gray-800 opacity-50"
+                        className={`
+                            bg-blog-button-bg text-blog-button-text p-2 h-9 flex items-center justify-center w-9 rounded-md
+                            border-[0.5px] border-blog-button-border shadow-md
+                            hover:bg-blog-button-hover-bg transition-colors duration-300
+                            ${currentIndex === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-80'}
+                        `}
                         disabled={currentIndex === 0}
                     >
                         {'<'}
                     </button>
                     <button
                         onClick={handleNext}
-                        className="bg-[#1a1a1a] text-white p-2 h-9 flex items-center justify-center w-9 rounded-md border-[0.5px] border-white shadow-md hover:bg-gray-800 opacity-50"
-                        disabled={currentIndex >= blogs.length - 3}
+                        className={`
+                            bg-blog-button-bg text-blog-button-text p-2 h-9 flex items-center justify-center w-9 rounded-md
+                            border-[0.5px] border-blog-button-border shadow-md
+                            hover:bg-blog-button-hover-bg transition-colors duration-300
+                            ${currentIndex >= blogs.length - itemsPerPage ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-80'}
+                        `}
+                        disabled={currentIndex >= blogs.length - itemsPerPage} // Corrected condition
                     >
                         {'>'}
                     </button>
@@ -117,7 +116,6 @@ const Blogs = () => {
             </div>
 
             <div className="w-full flex justify-center items-center overflow-hidden relative">
-                {/* This wrapper div is the one that will slide */}
                 <div
                     className={`flex transition-transform duration-500 ease-in-out w-full`}
                     style={{ transform: `translateX(${translateX}%)` }}
@@ -125,23 +123,19 @@ const Blogs = () => {
                     {blogs.map((blog, index) => (
                         <div
                             key={index}
-                            // These widths and padding simulate your original grid-cols-3 with gap-6
-                            // w-[calc(33.333%-16px)] for 3 items and gap-6 (16px total gap per item)
-                            // Or, simpler with flex basis for equal distribution and margin for gap:
-                            className="flex-shrink-0  w-[80%] sm:w-1/3 px-3 box-border" // px-3 for half of gap-6 on each side (total 6px or 0.75rem each side for a 1.5rem gap)
-                                                                            // This effectively creates 12px (3*4) padding on each side.
-                                                                            // You had `gap-6` in the grid. 6 units is 1.5rem or 24px.
-                                                                            // So, to simulate a 24px gap with `px`, you'd need `px-3` (12px) on each side
-                                                                            // of the card for a total of 24px between cards.
+                            className="flex-shrink-0 w-[80%] sm:w-1/3 px-3 box-border cursor-pointer"
                         >
                             <div
-                                className="bg-[#1E1E21] rounded-xl p-3 shadow-md hover:scale-[1.02] transition-transform duration-300 ease-in-out h-full"
+                                className="
+                                    bg-blog-card-bg rounded-xl p-3 shadow-md
+                                    hover:scale-[1.02] transition-transform duration-300 ease-in-out h-full
+                                "
                             >
-                                <h3 className="font-semibold text-lg mb-2 leading-tight h-20 line-clamp-3">
+                                <h3 className="font-semibold text-lg mb-2 leading-tight h-20 line-clamp-3 text-blog-card-heading">
                                     {blog.title}
                                 </h3>
-                                <hr className="border-gray-700 my-2 opacity-50" />
-                                <p className="text-gray-400 text-sm line-clamp-3 h-24">
+                                <hr className="border-blog-hr-border my-2 opacity-50 transition-colors duration-300" />
+                                <p className="text-blog-description-text text-sm line-clamp-3 h-24">
                                     {blog.description}
                                 </p>
                             </div>
@@ -153,4 +147,4 @@ const Blogs = () => {
     );
 };
 
-export default Blogs;
+export default Blogs;   
