@@ -34,73 +34,17 @@ const blogs = [
 
 const Blogs = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
-    // State to manage the actual translation for animation
     const [translateX, setTranslateX] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
 
 
     useEffect(() => {
-        // When currentIndex changes, start the transition
-        // We calculate the target translateX based on the index.
-        // Assuming each card is 1/3rd of the width plus gap, roughly
-        // If your grid truly takes care of layout, we just need to shift the *container*
-        // by the width of one card + its share of the gap.
-        // This is the trickiest part to get right without explicit widths.
-
-        // For a grid-based carousel where items remain in the grid,
-        // we'll simulate the slide by making the items appear/disappear.
-        // A true slide on a grid is complex.
-
-        // Let's reconsider the animation. The original approach had a grid
-        // displaying 3 items and then shifting the entire grid.
-        // The issue was React re-rendering.
-        // To keep the grid, we need to animate the content *within* the grid,
-        // which means the items themselves, or a wrapper around the *displayed* items.
-
-        // Reverting to a more standard carousel approach for smooth animation,
-        // which might slightly affect how Tailwind renders the 'gap',
-        // but preserves the overall layout.
-
-        // If you absolutely need the grid system to handle gaps,
-        // then a smooth slide with `transform: translateX` is best done
-        // by ensuring all items are in a flex row and then translating that row.
-        // Your original code with `grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3`
-        // applies a grid *to the parent*, not making the items flex.
-
-        // To keep the `grid` and its `gap`, the easiest way to solve the
-        // animation problem is to leverage CSS keyframes or
-        // a more robust animation library.
-
-        // Let's re-implement the previous solution but with a clearer focus
-        // on preserving the visual output, including the `gap-6`.
-        // The `flex` approach with calculated `w-1/3` and `px-3` was the closest.
-        // The `px-3` was to simulate half of a gap on each side of the card, effectively `gap-6`.
-
-        // If your original intention was that only 3 blogs are rendered at any time,
-        // and they 'snap' into place, then the `transition-transform` on the
-        // `grid` element was meant to provide a fade-like or quick-snap animation.
-        // But `translate-x-[100%]` means it shifts off screen and then the new one appears.
-
-        // The bug in your original transition was that React would unmount the entire
-        // grid div and remount a new one when `currentIndex` changed.
-        // This means the CSS transition never had a chance to play out because
-        // the element it was supposed to animate *on* was removed from the DOM.
-
-        // To fix this while keeping your CSS and just improving the animation:
-        // We need a wrapper around the `blogs.slice` that maintains its identity
-        // for the transition, but the items inside change.
-        // This is typically handled by having all items present and translating the container.
-
-        // Let's try this: keep the `flex` approach, but adjust widths
-        // to better mimic your `grid` appearance and `gap`.
 
         setIsTransitioning(true);
         // This ensures the transition class is applied
         const newTranslateX = -currentIndex * (100 / 3); // Each item takes 1/3rd of the container width
         setTranslateX(newTranslateX);
 
-        // After the transition, if you need to reset anything, you can use a timeout
-        // For simple transform, it's not strictly necessary to reset.
         const timer = setTimeout(() => {
             setIsTransitioning(false);
         }, 500); // Duration of the transition

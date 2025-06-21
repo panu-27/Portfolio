@@ -115,9 +115,9 @@ import Image from 'next/image';
 export default function Home() {
   return (
     <div className='relative flex justify-center items-start'>
-    <main className='md:px-10 px-3 py-6 my-6 space-y-6 w-[900px]'>
+    <main className='md:px-10 px-3 py-6 my-6 space-y-6 md:w-[700px] lg:w-[900px] w-full '>
       <Hero />
-      <div className=' flex-col mt-18 flex gap-8  md:flex-row max-h-[220px] h-full'>
+      <div className=' flex-col mt-18 flex gap-8  md:flex-row md::max-h-[220px] h-full'>
         <Skills />
         <Contact />
       </div>

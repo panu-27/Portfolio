@@ -6,7 +6,7 @@ import mailImg from '@/images/email.svg';
 
 const Contact = () => {
     return (
-        <div className='bg-[#1E1E21] rounded-xl w-full md:max-w-[50%] p-4 shadow-md h-full'>
+        <div className='bg-[#1E1E21] rounded-xl w-[99%] md:max-w-[50%] p-4 shadow-md h-full'>
             <h1 className='font-semibold text-xl mb-4 text-white'>Let's Connect</h1>
 
             <div className='flex gap-4 mb-4'>

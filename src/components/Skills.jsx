@@ -5,7 +5,7 @@ const skills = [
 
 const Skills = () => {
   return (
-    <div className="bg-[#1E1E21] w-full  md:max-w-[50%] rounded-xl shadow-md p-4  ">
+    <div className="bg-[#1E1E21] w-[99%]  md:max-w-[50%] rounded-xl shadow-md p-4  ">
       <h2 className="text-xl font-semibold mb-4 text-white">Skills</h2>
       <div className="flex flex-wrap gap-2">
         {skills.map((skill, index) => (

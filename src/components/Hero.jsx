@@ -1,6 +1,6 @@
 const Hero = () => (
-  <div className="w-[820px]">
-    <div className="flex-col items-start justify-between md:max-w-[550px] h-[204px] px-1 w-full">
+  <div className="">
+    <div className="flex-col items-start justify-between sm:max-w-[60%] h-[204px] px-1 w-full">
       <h1 className="font-semibold text-4xl " >Pranav Zinjad</h1>
       <p  className="font-semibold mt-4 leading-7 w-full">
         A passionate full-stack developer and freelancer, dedicated to building innovative products and web applications while delivering high-quality, client-focused solutions.
