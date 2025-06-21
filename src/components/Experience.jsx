@@ -11,7 +11,7 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <div className="text-white   px-1 w-full flex  flex-col gap-8 mt-[64px]">
+    <div className="text-white bg-inherit  px-1 w-full flex  flex-col gap-8 mt-[64px]">
       <h2 className="text-2xl font-semibold ">Work Experience</h2>
       <div>
       {experiences.length === 0 ? (

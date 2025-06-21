@@ -130,14 +130,14 @@ const Blogs = () => {
                 <div className='p-2 flex gap-2 justify-center items-end'>
                     <button
                         onClick={handlePrev}
-                        className="bg-[#1a1a1a] text-white p-2 h-9 flex items-center justify-center w-9 rounded-md border-[0.5px] border-white shadow-md hover:bg-gray-800"
+                        className="bg-[#1a1a1a] text-white p-2 h-9 flex items-center justify-center w-9 rounded-md border-[0.5px] border-white shadow-md hover:bg-gray-800 opacity-50"
                         disabled={currentIndex === 0}
                     >
                         {'<'}
                     </button>
                     <button
                         onClick={handleNext}
-                        className="bg-[#1a1a1a] text-white p-2 h-9 flex items-center justify-center w-9 rounded-md border-[0.5px] border-white shadow-md hover:bg-gray-800"
+                        className="bg-[#1a1a1a] text-white p-2 h-9 flex items-center justify-center w-9 rounded-md border-[0.5px] border-white shadow-md hover:bg-gray-800 opacity-50"
                         disabled={currentIndex >= blogs.length - 3}
                     >
                         {'>'}
@@ -164,13 +164,13 @@ const Blogs = () => {
                                                                             // of the card for a total of 24px between cards.
                         >
                             <div
-                                className="bg-[#1a1a1a] rounded-xl p-4 shadow-md hover:scale-[1.02] transition-transform duration-300 ease-in-out h-full"
+                                className="bg-[#1E1E21] rounded-xl p-3 shadow-md hover:scale-[1.02] transition-transform duration-300 ease-in-out h-full"
                             >
-                                <h3 className="font-semibold text-lg mb-2 leading-tight">
+                                <h3 className="font-semibold text-lg mb-2 leading-tight h-20 line-clamp-3">
                                     {blog.title}
                                 </h3>
-                                <hr className="border-gray-700 my-2" />
-                                <p className="text-gray-400 text-sm line-clamp-3">
+                                <hr className="border-gray-700 my-2 opacity-50" />
+                                <p className="text-gray-400 text-sm line-clamp-3 h-24">
                                     {blog.description}
                                 </p>
                             </div>

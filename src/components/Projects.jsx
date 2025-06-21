@@ -50,7 +50,7 @@ const Projects = () => {
   }
 
   return (
-    <div className=" p-1 rounded-xl text-white w-full mt-[64px] ">
+    <div className=" p-1 rounded-xl bg-inherit text-white w-full mt-[64px] ">
       <h2 className="text-2xl font-semibold mb-6">Projects</h2>
 
       {rows.map((row, rowIndex) => (
