@@ -3,7 +3,7 @@ const Hero = () => (
   <div className="">
     <div
       className="
-        flex-col items-start justify-between sm:max-w-[60%] h-[204px] px-1 w-full
+        flex-col items-start justify-between sm:max-w-[60%]  px-1 w-full
         text-text-primary
       "
     >

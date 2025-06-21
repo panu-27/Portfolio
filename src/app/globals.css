@@ -4,6 +4,7 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+
 /* Default (Light) Theme CSS Variables */
 :root {
   --background: #F3F4F6; /* Example light background */
@@ -152,7 +153,7 @@ html.dark { /* Target the html element with the 'dark' class */
 body {
   background: var(--color-page-bg); /* Use the abstracted variable */
   color: var(--color-text-primary); /* Use the abstracted variable */
-  font-family: "poppins", sans-serif; /* Keep your font */
+  /* font-family: "poppins", sans-serif; Keep your font */
   transition: background-color 0.3s ease, color 0.3s ease; /* Add smooth transitions */
 }
 
