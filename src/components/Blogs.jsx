@@ -36,13 +36,40 @@ const Blogs = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [translateX, setTranslateX] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const [itemsPerPage,  setitemsPerPage] = useState(3);
 
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth < 640) { // Mobile breakpoint
+                setitemsPerPage(1);
+            } else {
+                setitemsPerPage(3); // Tablet/Desktop and larger
+            }
+            // Reset currentIndex when itemsPerPage changes to avoid being out of bounds
+            // or showing blank space if switching from 3-per-page to 1-per-page at end.
+            setCurrentIndex(0);
+        };
+
+        // Set initial itemsPerPage on mount
+        handleResize();
+
+        // Add event listener for window resize
+        window.addEventListener('resize', handleResize);
+
+        // Cleanup the event listener on component unmount
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     useEffect(() => {
 
         setIsTransitioning(true);
         // This ensures the transition class is applied
-        const newTranslateX = -currentIndex * (100 / 3); // Each item takes 1/3rd of the container width
+        let newTranslateX ;
+        if(itemsPerPage ==1){
+            newTranslateX = -currentIndex * (80);
+        } else{
+            newTranslateX = -currentIndex * (100 / 3);
+        }// Each item takes 1/3rd of the container width
         setTranslateX(newTranslateX);
 
         const timer = setTimeout(() => {
@@ -51,7 +78,7 @@ const Blogs = () => {
 
         return () => clearTimeout(timer);
 
-    }, [currentIndex]);
+    }, [currentIndex , itemsPerPage]);
 
 
     const handlePrev = () => {
@@ -62,7 +89,7 @@ const Blogs = () => {
 
     const handleNext = () => {
         // blogs.length - 3 because we display 3 items at a time
-        if (currentIndex < blogs.length - 3) {
+        if (currentIndex < blogs.length - itemsPerPage) {
             setCurrentIndex((prev) => prev + 1);
         }
     };
@@ -101,7 +128,7 @@ const Blogs = () => {
                             // These widths and padding simulate your original grid-cols-3 with gap-6
                             // w-[calc(33.333%-16px)] for 3 items and gap-6 (16px total gap per item)
                             // Or, simpler with flex basis for equal distribution and margin for gap:
-                            className="flex-shrink-0 w-1/3 px-3 box-border" // px-3 for half of gap-6 on each side (total 6px or 0.75rem each side for a 1.5rem gap)
+                            className="flex-shrink-0  w-[80%] sm:w-1/3 px-3 box-border" // px-3 for half of gap-6 on each side (total 6px or 0.75rem each side for a 1.5rem gap)
                                                                             // This effectively creates 12px (3*4) padding on each side.
                                                                             // You had `gap-6` in the grid. 6 units is 1.5rem or 24px.
                                                                             // So, to simulate a 24px gap with `px`, you'd need `px-3` (12px) on each side
