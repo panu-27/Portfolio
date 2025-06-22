@@ -110,7 +110,7 @@ import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact'
 import Blogs from '@/components/Blogs'
-import Image from 'next/image';
+import Chat from '@/components/Chat'
 
 export default function Home() {
   return (
@@ -126,11 +126,8 @@ export default function Home() {
       <Projects />
       <Footer />
     </main>
-    <div className='fixed right-6 bottom-6  border-[0.5px] dark:border-white border-black p-2 rounded-md  flex justify-center items-center'>
-      <button>
-    <Image alt='message' width={20} height={20} src="/message.svg" className='dark:invert invert-0 '/>
-      </button>
-      
+    <div className='fixed right-6 bottom-6 '>
+      <Chat/>
     </div>
 
     </div>
