@@ -178,7 +178,7 @@ const Chat = () => {
                 aria-label={isChatOpen ? "Close chat" : "Open chat"}
             >
                 <button className="focus:outline-none h-6 w-6">
-                    <Image src='/message.svg' className='invert' alt='message svg' width={40} height={40} />
+                    <Image src='/images/message.svg' className='invert' alt='message svg' width={40} height={40} />
                 </button>
             </div>
         </div>

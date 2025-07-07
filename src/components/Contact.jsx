@@ -1,9 +1,5 @@
 'use client';
 import Image from 'next/image';
-import githubImg from '@/images/github.svg';
-import linkedinImg from '@/images/linkdin.svg';
-import instagramImg from '@/images/instagram.svg';
-import mailImg from '@/images/email.svg';
 
 const Contact = () => {
   return (
@@ -18,10 +14,10 @@ const Contact = () => {
 
       <div className='flex gap-4 mb-4'>
         {[
-          { href: 'https://github.com/panu-27', img: githubImg, alt: 'GitHub' },
-          { href: 'https://www.linkedin.com/in/pranav-zinjad27', img: linkedinImg, alt: 'LinkedIn' },
-          { href: 'mailto:pranavzinjad27@gmail.com', img: mailImg, alt: 'Email' },
-          { href: 'https://www.instagram.com/pranav_zinjad/', img: instagramImg, alt: 'Instagram' },
+          { href: 'https://github.com/panu-27', img: '/images/github.svg', alt: 'GitHub' },
+          { href: 'https://www.linkedin.com/in/pranav-zinjad27', img: '/images/linkdin.svg', alt: 'LinkedIn' },
+          { href: 'mailto:pranavzinjad27@gmail.com', img: '/images/email.svg', alt: 'Email' },
+          { href: 'https://www.instagram.com/pranav_zinjad/', img: '/images/instagram.svg', alt: 'Instagram' },
         ].map((item, index) => (
           <a key={index} href={item.href} target='_blank' rel='noopener noreferrer'>
             <div
