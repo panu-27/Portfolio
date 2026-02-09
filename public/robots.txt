@@ -8,6 +8,7 @@ Disallow: /admin/
 
 # Allow crawling of all public pages and assets
 Allow: /
-
+Allow: /icon.png
+Allow: /favicon.svg
 # Direct search engines to your Sitemap (important for SEO)
 Sitemap: https://pranavzinjad.in/sitemap.xml

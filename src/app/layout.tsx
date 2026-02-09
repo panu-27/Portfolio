@@ -19,6 +19,16 @@ export const metadata: Metadata = {
   description: "Personal Portfolio of Pranav Zinjad, a Software Developer building Nexus and VD Patil EdTech platforms. Specializing in MERN stack and AI applications.",
   keywords: ["Pranav Zinjad", "Nexus Quiz App", "VD Patil", "Software Developer Pune", "MERN Stack Developer India"],
   authors: [{ name: "Pranav Zinjad" }],
+  icons: {
+    icon: [
+      { url: '/favicon/favicon.jpg', type: 'image/svg+xml' },
+      { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   creator: "Pranav Zinjad",
   openGraph: {
     type: "website",
