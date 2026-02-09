@@ -1,0 +1,13 @@
+# Allow all search engines to crawl the site
+User-agent: *
+
+# Disallow private Next.js folders and API routes
+Disallow: /_next/
+Disallow: /api/
+Disallow: /admin/
+
+# Allow crawling of all public pages and assets
+Allow: /
+
+# Direct search engines to your Sitemap (important for SEO)
+Sitemap: https://pranavzinjad.in/sitemap.xml

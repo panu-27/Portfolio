@@ -4,26 +4,33 @@ import { useState, useEffect } from "react";
 
 const projects = [
   {
-    title: "WhatsApp Clone",
-    description: "A real-time chat app using MERN and Socket.io",
-    image: "/huminex.webp",
+    title: "Ride Booking App",
+    description:
+      "A cab booking application inspired by Uber, featuring ride requests, driver-user flow, and location-based interactions. Built to understand real-world app architecture.",
+    image: "/uberapp.png", // curated mock / illustrative image
+  },
+  
+  {
+    title: "Quiz Nexus",
+    description:
+      "An online quiz platform with student dashboards, live quizzes, rankings, and scheduled tests. Designed for scalable assessment and practice workflows.",
+    image: "/nexusapp.png", // YOUR REAL SCREENSHOTS
   },
   {
-    title: "Uber Clone",
-    description: "Cab booking app with Google Maps API integration",
-    image: "/huminex.webp",
+    title: "VD Patil – EdTech Website",
+    description:
+      "A professional EdTech and coaching institute website focused on branding, program presentation, and user engagement with a clean, modern UI.",
+    image: "/vdpapp.png", // YOUR REAL SCREENSHOTS
   },
   {
-    title: "Uber Clone",
-    description: "Cab booking app with Google Maps API integration",
-    image: "/huminex.webp",
-  },
-  {
-    title: "Uber Clone",
-    description: "Cab booking app with Google Maps API integration",
-    image: "/huminex.webp",
+    title: "Chat Application",
+    description:
+      "A real-time chat application built using the MERN stack and Socket.IO, supporting instant messaging, user authentication, and live updates.",
+    image: "/chatapp.png", // curated mock / illustrative image
   },
 ];
+
+
 
 const Projects = () => {
   const [projectsPerRow, setProjectsPerRow] = useState(3);
