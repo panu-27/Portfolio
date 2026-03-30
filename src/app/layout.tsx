@@ -13,15 +13,27 @@ const poppins = Poppins({
 // 1. Enhanced Metadata for better ranking
 export const metadata: Metadata = {
   title: {
-    default: "Pranav Zinjad | Software Developer",
+    default: "Pranav Zinjad | Software Developer | NBN Sinhgad Pune",
     template: "%s | Pranav Zinjad"
   },
-  description: "Personal Portfolio of Pranav Zinjad, a Software Developer building Nexus and VD Patil EdTech platforms. Specializing in MERN stack and AI applications.",
-  keywords: ["Pranav Zinjad", "Nexus Quiz App", "VD Patil", "Software Developer Pune", "MERN Stack Developer India"],
+  description: "Pranav Zinjad is a Computer Engineering student at NBN Sinhgad, Pune. A passionate software developer specializing in MERN stack, Next.js, and scaling digital products like Nexus and ArcheArc.",
+  keywords: [
+    "Pranav Zinjad", 
+    "NBN Sinhgad Technical Institute Campus Pune", 
+    "Sinhgad College of Engineering nbnsinhgad", 
+    "Software Developer in Pune", 
+    "Computer Engineering Student Pune",
+    "Best Website Development Agency Pune",
+    "ArcheArc Software Solutions",
+    "MERN Stack Developer India",
+    "Next.js Developer Pune",
+    "Nexus Quiz App",
+    "VD Patil EdTech"
+  ],
   authors: [{ name: "Pranav Zinjad" }],
   icons: {
     icon: [
-      { url: '/favicon/favicon.jpg', type: 'image/svg+xml' },
+      { url: '/favicon/favicon.jpg', type: 'image/jpeg' },
       { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
       { url: '/icon-96x96.png', sizes: '96x96', type: 'image/png' },
     ],
@@ -33,9 +45,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://pranavzinjad.in", // Replace with your actual domain
-    title: "Pranav Zinjad | Software Developer",
-    description: "Building scalable digital products like Nexus and VD Patil.",
+    url: "https://pranavzinjad.in",
+    title: "Pranav Zinjad | Software Developer & Student | ArcheArc",
+    description: "Building scalable digital products at NBN Sinhgad, Pune. Expert in MERN, Next.js, and AI applications.",
     siteName: "Pranav Zinjad Portfolio",
   },
   alternates: {
@@ -51,35 +63,50 @@ export default function RootLayout({
   // 2. JSON-LD for Search Engines to link your brands
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Pranav Zinjad",
-  "url": "https://pranavzinjad.in",
-  "jobTitle": "Software Developer",
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "NBN Sinhgad Technical Institute Campus, Pune"
-  },
-  "knowsAbout": [
-    "Computer Engineering",
-    "Full-stack Development",
-    "MERN Stack",
-    "Nexus Quiz Application",
-    "VD Patil EdTech Website",
-    "Artificial Intelligence"
-  ],
-  "brand": [
-    { "@type": "Brand", "name": "Nexus" },
-    { "@type": "Brand", "name": "VD Patil" }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Pune",
-    "addressRegion": "Maharashtra",
-    "addressCountry": "India"
-  },
-  "sameAs": [
-    "https://github.com/panu-27",
-    "https://www.linkedin.com/in/pranav-zinjad27"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://pranavzinjad.in/#person",
+      "name": "Pranav Zinjad",
+      "url": "https://pranavzinjad.in",
+      "jobTitle": "Computer Engineering Student",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "ArcheArc"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "NBN Sinhgad Technical Institute Campus, Pune",
+        "sameAs": "http://www.nbnstic.edu.in/"
+      },
+      "knowsAbout": [
+        "Computer Engineering",
+        "Full-stack Development",
+        "MERN Stack",
+        "Next.js Development",
+        "Nexus Quiz Application",
+        "VD Patil EdTech Website",
+        "Artificial Intelligence",
+        "Web Agency Services"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "India"
+      },
+      "sameAs": [
+        "https://github.com/panu-27",
+        "https://www.linkedin.com/in/pranav-zinjad27"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://pranavzinjad.in/#organization",
+      "name": "ArcheArc",
+      "url": "https://pranavzinjad.in",
+      "description": "Premium software development agency specializing in scalable digital products."
+    }
   ]
 };
 
