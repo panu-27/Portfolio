@@ -13,7 +13,7 @@ const poppins = Poppins({
 // 1. Enhanced Metadata for better ranking
 export const metadata: Metadata = {
   title: {
-    default: "Pranav Zinjad | Software Developer | NBN Sinhgad Pune",
+    default: "Pranav Zinjad | Software Developer | ArcheArc",
     template: "%s | Pranav Zinjad"
   },
   description: "Pranav Zinjad is a Computer Engineering student at NBN Sinhgad, Pune. A passionate software developer specializing in MERN stack, Next.js, and AI/ML .",
