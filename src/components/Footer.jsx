@@ -13,7 +13,7 @@ const Footer = () => {
                  text-gray-600 dark:text-gray-300 // Text color adaptation
                  transition-colors duration-300" // Smooth transition for theme change
     >
-      <p className="text-sm">Copyright © 2025 Pranav Zinjad</p>
+      <p className="text-xs opacity-60">@2026 allrights reserved Made with love by Archearc</p>
 
       {/* Theme Toggle Button */}
       <button

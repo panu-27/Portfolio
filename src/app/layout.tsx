@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     url: "https://pranavzinjad.in",
     title: "Pranav Zinjad | Software Developer",
     description: "Building scalable digital products at NBN Sinhgad, Pune. Expert in MERN, Next.js, and AI applications.",
-    siteName: "Pranav Zinjad Portfolio",
+    siteName: "Pranav Zinjad",
   },
   alternates: {
     canonical: 'https://pranavzinjad.in',
@@ -64,6 +64,12 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://pranavzinjad.in/#website",
+        "name": "Pranav Zinjad",
+        "url": "https://pranavzinjad.in"
+      },
       {
         "@type": "Person",
         "@id": "https://pranavzinjad.in/#person",

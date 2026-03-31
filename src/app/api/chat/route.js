@@ -11,7 +11,7 @@ if (!API_KEY) {
 
 const genAI = new GoogleGenerativeAI(API_KEY);
 // Your model selection is fine here:
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" }); // Use gemini-1.5-flash
+const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" }); // Use gemini-1.5-flash
 
 export async function POST(request) {
   try {
@@ -48,8 +48,8 @@ export async function POST(request) {
     // Your initial greeting in the backend should match the frontend for consistency.
     // This ensures the AI knows it already "said" this:
     const initialAiGreeting = {
-        role: 'model',
-        parts: [{ text: "Hi there! I'm Pranav. Welcome to my portfolio! I'm happy to chat about my projects, my skills, or anything else you'd like to know about me. What can I tell you?" }],
+      role: 'model',
+      parts: [{ text: "Hi there! I'm Pranav. Welcome to my portfolio! I'm happy to chat about my projects, my skills, or anything else you'd like to know about me. What can I tell you?" }],
     };
 
     const conversationHistoryForGemini = [
@@ -93,7 +93,7 @@ export async function POST(request) {
     } else if (error.message && error.message.includes("API key not valid")) {
       return NextResponse.json({ error: 'Server-side API key issue. Please check .env.local' }, { status: 500 });
     } else if (error.message && error.message.includes("First content should be with role 'user', got model")) {
-        return NextResponse.json({ error: 'Conversation history issue on server - roles not alternating correctly.' }, { status: 500 });
+      return NextResponse.json({ error: 'Conversation history issue on server - roles not alternating correctly.' }, { status: 500 });
     }
     return NextResponse.json({ error: 'An unexpected server error occurred.' }, { status: 500 });
   }

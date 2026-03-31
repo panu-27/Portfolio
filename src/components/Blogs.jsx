@@ -11,7 +11,7 @@ const blogs = [
         description: "Custom fonts in React Native can elevate your app's design and user experience. In this blog post, w...",
     },
     {
-        title: "Top 5 Note-Taking Platforms for Productivity and Creativity",
+        title: "Top 5 Note-Taking Platforms for best Productivity",
         description: "Note-Taking Platforms for Productivity and Creativity...",
     },
     {

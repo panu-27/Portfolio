@@ -13,7 +13,7 @@ const Hero = () => (
       </p>
       <div className="flex gap-2 flex-row items-center justify-between h-[64px] w-full">
         <div className="mt-4 items-center flex flex-wrap gap-2">
-          <a href="/files/Pranav_Zinjad_Resume.pdf" download={true}>
+          <a href="/files/Pranav_Zinjad_Resume.pdf" download="Pranav_Zinjad_Resume.pdf">
             <button
               className="
                 btn-primary
@@ -22,7 +22,7 @@ const Hero = () => (
                 transition-colors duration-300
               "
             >
-              Download Resume
+              Resume Portfolio
             </button>
           </a>
           <button
